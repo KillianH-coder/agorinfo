@@ -1,0 +1,17 @@
+<div class="layout">
+  <nav class="sidebar" [class.replie]="replie()">
+    <button type="button" class="bascule" (click)="basculer()"
+            [attr.aria-expanded]="!replie()" aria-label="Afficher ou masquer le menu">
+      ☰
+    </button>
+
+    <h2>Projet Agorinfo</h2>
+    <a routerLink="/dashboard" routerLinkActive="actif">Dashboard</a>
+    <a routerLink="/inventory" routerLinkActive="actif">Inventory</a>
+    <a routerLink="/playbook" routerLinkActive="actif">Playbook</a>
+  </nav>
+
+  <main class="contenu">
+    <router-outlet></router-outlet>
+  </main>
+</div>
