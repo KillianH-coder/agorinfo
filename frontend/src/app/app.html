@@ -3,9 +3,11 @@
     <button type="button" class="bascule" (click)="basculer()"
             [attr.aria-expanded]="!replie()" aria-label="Afficher ou masquer le menu">
       ☰
+      @if (!replie()) {
+        <span>MENU</span>
+      }
     </button>
 
-    <h2>Projet Agorinfo</h2>
     <a routerLink="/dashboard" routerLinkActive="actif">Dashboard</a>
     <a routerLink="/inventory" routerLinkActive="actif">Inventory</a>
     <a routerLink="/playbook" routerLinkActive="actif">Playbook</a>

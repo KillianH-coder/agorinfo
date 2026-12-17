@@ -5,7 +5,7 @@
 
 .sidebar {
   width: 220px;
-  background: #1f2937;
+  background: #138288;
   color: white;
   display: flex;
   flex-direction: column;
@@ -13,24 +13,25 @@
   gap: 0.25rem;
 }
 
-.sidebar h2 {
-  margin: 0 0 1rem;
-  font-size: 1.2rem;
+.bascule {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .sidebar a {
-  color: #d1d5db;
+  color: white;
   text-decoration: none;
   padding: 0.6rem 0.8rem;
   border-radius: 6px;
 }
 
 .sidebar a:hover {
-  background: #374151;
+  background: #155e62;
 }
 
 .sidebar a.actif {
-  background: #3b82f6;
+  background: #17393c;
   color: white;
 }
 
@@ -38,6 +39,7 @@
   flex: 1;
   padding: 1.5rem;
   overflow-y: auto;
+  color: white;
 }
 
 .sidebar {
