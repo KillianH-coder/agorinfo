@@ -1,1 +1,63 @@
-<p>inventory works!</p>
+<section class="inventory">
+
+  <h1>Inventaire des machines</h1>
+
+  <p>Nombre de machines : {{ hosts.length }}</p>
+
+  <div class="table-container">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Adresse IP / DNS</th>
+          <th>Port SSH</th>
+          <th>Groupe</th>
+          <th>Labels</th>
+          <th>Bastion</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (host of hosts; track host.id) {
+          <tr>
+            <td>{{ host.name }}</td>
+            <td>{{ host.address }}</td>
+            <td>{{ host.port }}</td>
+            <td>{{ host.groupId }}</td>
+
+            <td>
+              @for (label of host.labels; track label) {
+                <span class="label">{{ label }}</span>
+              }
+            </td>
+
+            <td>{{ host.bastionId ?? 'Aucun' }}</td>
+
+            <td>
+              @switch (host.status) {
+                @case ('online') {
+                  <span class="status online">En ligne</span>
+                }
+                @case ('offline') {
+                  <span class="status offline">Hors ligne</span>
+                }
+                @default {
+                  <span class="status unknown">Inconnu</span>
+                }
+              }
+            </td>
+
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7">Aucune machine disponible.</td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+  </div>
+
+</section>
