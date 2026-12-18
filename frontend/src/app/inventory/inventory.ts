@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import type { Host } from '../models/host';
+import { MOCK_HOSTS } from '../mocks/hosts.mock';
 
 @Component({
   imports: [],
@@ -6,4 +8,6 @@ import { Component } from '@angular/core';
   styleUrl: './inventory.css',
   templateUrl: './inventory.html',
 })
-export class Inventory {}
+export class Inventory {
+  readonly hosts: Host[] = MOCK_HOSTS;
+}
